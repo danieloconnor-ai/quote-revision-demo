@@ -1,0 +1,32 @@
+import { review } from './policy.mjs';
+const versions = [
+  { revision: 1, pence: 110000, scope: 'Reception and two meeting rooms' },
+  { revision: 2, pence: 125000, scope: 'Reception, two meeting rooms and the stairwell' }
+];
+const money = n => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100);
+let view, current, opened, submitted, log;
+function reset() {
+  view='Customer'; current=opened=0; submitted=null; log=['Office issued v1. Customer opened v1.']; render();
+}
+function render() {
+  const office=view==='Office', quote=versions[office?current:opened];
+  const result=submitted===null?'Awaiting acceptance':review(versions[current],versions[submitted]);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  document.querySelector('#work').innerHTML='<p class="eyebrow">'+view+' copy · Q-104</p><h2>Alder House</h2><dl><div><dt>Quote revision</dt><dd>v'+quote.revision+'</dd></div><div><dt>Agreed scope</dt><dd>'+quote.scope+'</dd></div><div><dt>Total</dt><dd>'+money(quote.pence)+'</dd></div></dl>';
+  const panel=document.querySelector('#work');
+  function action(label,fn,disabled=false) {
+    const b=document.createElement('button');b.textContent=label;b.className='primary';b.disabled=disabled;b.onclick=fn;panel.append(b);
+  }
+  if(office) action(current?'Revision v2 issued':'Issue v2 · add stairwell',()=>{current=1;log.push('Office issued v2 with the stairwell added.');render();},!!current);
+  else {
+    action('Accept v'+quote.revision,()=>{submitted=opened;log.push('Customer accepted v'+quote.revision+'.');render();},submitted===opened);
+    if(opened<current) action('Open latest quote',()=>{opened=current;log.push('Customer opened v2.');render();});
+  }
+  const side=document.querySelector('#aside');
+  side.innerHTML='<p class="eyebrow">Office booking decision</p><h2>'+result+'</h2><p class="state '+(result.startsWith('Hold')?'hold':'')+'">'+(submitted===null?'The office needs a matching acceptance.':'Customer accepted v'+versions[submitted].revision+' · Current quote v'+versions[current].revision)+'.</p><h3>Decision history</h3>';
+  const list=document.createElement('ol');log.forEach(line=>{const item=document.createElement('li');item.textContent=line;list.append(item);});side.append(list);
+  document.querySelector('#feedback').textContent=view+' view. '+result+'.';
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
+document.querySelector('#reset').onclick=reset;
+reset();
