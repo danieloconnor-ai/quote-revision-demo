@@ -1,0 +1,70 @@
+name: Build once and promote
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Optional full image reference to exercise the promotion gate
+        required: false
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    outputs:
+      image: ${{ steps.stage.outputs.image }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: python3 -m unittest -v && node --test policy.test.mjs
+      - name: Build once, push and test the registry image by digest
+        id: stage
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag="$name:run-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$tag" .
+          docker push "$tag"
+          image=$(docker image inspect --format '{{index .RepoDigests 0}}' "$tag")
+          bash checks/exercise-image.sh "$image"
+          printf 'image=%s\nname=%s\ndigest=%s\n' "$image" "$name" "${image##*@}" >> "$GITHUB_OUTPUT"
+      - name: Attest the staged digest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-name: ${{ steps.stage.outputs.name }}
+          subject-digest: ${{ steps.stage.outputs.digest }}
+
+  promote:
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: quote-release-demo
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Verify identity and provenance, then exercise the release image
+        env:
+          STAGED: ${{ needs.stage.outputs.image }}
+          CANDIDATE: ${{ inputs.candidate }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          candidate=${CANDIDATE:-$STAGED}
+          bash checks/promotion.sh "$STAGED" "$candidate"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          gh attestation verify "oci://$candidate" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/promote.yml"
+          bash checks/exercise-image.sh "$candidate"
+          printf 'Verified release image: `%s`\n\nSource: `%s`\n' "$candidate" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
