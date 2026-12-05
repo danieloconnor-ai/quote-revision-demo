@@ -1,0 +1,48 @@
+name: Reproducible quote wheels
+on:
+  push:
+    branches: [demo/reproducible-wheels]
+permissions:
+  contents: read
+jobs:
+  build-a:
+    name: Clean runner A
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: python -m pip install --no-cache-dir pip==25.0.1 setuptools==75.8.0 wheel==0.45.1 packaging==24.2
+      - run: python wheel-demo/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a
+          path: dist/
+          if-no-files-found: error
+  build-b:
+    name: Clean runner B
+    runs-on: ubuntu-24.04
+    needs: build-a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.8'
+      - run: python -m pip install --no-cache-dir pip==25.0.1 setuptools==75.8.0 wheel==0.45.1 packaging==24.2
+      - run: python wheel-demo/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b
+          path: dist/
+          if-no-files-found: error
+  compare:
+    name: Diagnose drift and verify fix
+    needs: [build-a, build-b]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - run: python3 wheel-demo/compare.py
