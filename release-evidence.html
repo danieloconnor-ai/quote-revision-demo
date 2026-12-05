@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build once. Promote by digest. | Quote demo</title>
+<meta name="description" content="Same image promoted. Mismatch blocked. Inspect two GitHub Actions runs for the quote demo.">
+<meta property="og:title" content="Build once. Promote by digest."><meta property="og:description" content="Same image promoted. Mismatch blocked.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://danieloconnor-ai.github.io/quote-revision-demo/release-card.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#202d32;font:18px/1.5 "Helvetica Neue",Arial,sans-serif}main{max-width:920px;margin:auto;padding:clamp(24px,5vw,68px)}header{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:#365052}h1{font-size:clamp(44px,7vw,80px);line-height:1.02;letter-spacing:-.05em;margin:40px 0 18px}p{max-width:65ch}section{border-top:1px solid #bfc9c4;padding:20px 0}h2{font-size:26px;letter-spacing:-.025em;margin:0}a{color:#124d52;text-underline-offset:4px}dl{font-size:14px;background:#e9eeea;border-radius:8px;padding:14px 18px}dt{font-weight:650}dd{margin:3px 0 10px}dd:last-child{margin-bottom:0}code{overflow-wrap:anywhere}footer{border-top:1px solid #bfc9c4;padding:18px 0;display:flex;gap:12px 28px;flex-wrap:wrap}
+</style></head>
+<body><main>
+<header><strong>Daniel O’Connor</strong><span>Build &amp; release engineering</span></header>
+<h1>Build once.<br>Promote by digest.</h1>
+<p>The quote service holds a stale acceptance and allows the current quote through. I used those two decisions to test a Docker image in staging, then made promotion depend on the image’s exact digest and verified build provenance.</p>
+<section><h2>Matching image promoted</h2><p>GitHub Actions built the image once. A separate promotion job verified its attestation against the source commit and workflow, pulled the same digest, and passed both quote checks.</p>
+<dl><dt>Digest in both staging and promotion</dt><dd><code>sha256:b7cc0e318ea485d9187459c35efa1820c84b1002621fc7e16909feaa4fd552cc</code></dd></dl>
+<a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47522359469/job/145681378749">Inspect the successful promotion ↗</a></section>
+<section><h2>Mismatched image blocked</h2><p>A second run staged its own image. I supplied a different candidate digest. The promotion job failed at the identity check, before it could pull or run that candidate.</p>
+<dl><dt>Staged</dt><dd><code>sha256:e6922b08f6fb43faed5775027aa4c71c1012b4a4649dce0eb9a3cd2ce0c62e1c</code></dd><dt>Rejected candidate</dt><dd><code>sha256:0000000000000000000000000000000000000000000000000000000000000000</code></dd></dl>
+<a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47522361641/job/145681436512">Inspect the blocked promotion ↗</a></section>
+<footer><a href="https://danieloconnor-ai.github.io/quote-revision-demo/">Try the interactive quote desk</a><a href="https://github.com/danieloconnor-ai/quote-revision-demo/blob/6598e84424cb25cb221d4ffc6d783355ae5b5bae/.github/workflows/promote.yml">Read the tested workflow</a></footer>
+</main></body></html>
