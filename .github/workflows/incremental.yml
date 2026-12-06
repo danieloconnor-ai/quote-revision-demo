@@ -1,0 +1,13 @@
+name: Incremental builds vs clean builds
+on:
+  push:
+    branches: [demo/incremental-builds]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare cached packages against fresh builds
+        run: python3 incremental/build.py
