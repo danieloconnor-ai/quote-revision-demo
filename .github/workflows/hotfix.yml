@@ -1,0 +1,21 @@
+name: Hotfix release comparison
+on:
+  push:
+    branches: [demo/hotfix/proof]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check totals and legacy CSV compatibility on three packages
+        run: python3 hotfix/verify.py evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quote-export-packages-and-csv
+          path: |
+            evidence/*.pyz
+            evidence/*.csv
