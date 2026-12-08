@@ -24,3 +24,5 @@ The example covers a decision within one quote. A production workflow also needs
 Built by Daniel at [HELIX London](https://helixlondon.co.uk/).
 
 Run the browser decision tests with `node --test policy.test.mjs`. GitHub Actions runs both suites on pushes and pull requests.
+
+[Contributor setup and verification](CONTRIBUTING.md)
