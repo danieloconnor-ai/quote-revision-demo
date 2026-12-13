@@ -1,0 +1,62 @@
+[
+  {
+    "name": "same revision and price",
+    "current": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "submitted": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "expected": "Ready to book"
+  },
+  {
+    "name": "one penny short",
+    "current": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "submitted": {
+      "revision": 2,
+      "pence": 124999
+    },
+    "expected": "Hold for office review"
+  },
+  {
+    "name": "old copy same price",
+    "current": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "submitted": {
+      "revision": 1,
+      "pence": 125000
+    },
+    "expected": "Hold for office review"
+  },
+  {
+    "name": "future revision same price",
+    "current": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "submitted": {
+      "revision": 3,
+      "pence": 125000
+    },
+    "expected": "Hold for office review"
+  },
+  {
+    "name": "revised scope old price",
+    "current": {
+      "revision": 2,
+      "pence": 125000
+    },
+    "submitted": {
+      "revision": 2,
+      "pence": 110000
+    },
+    "expected": "Hold for office review"
+  }
+]

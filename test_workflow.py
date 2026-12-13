@@ -1,17 +1,15 @@
+import json
+from pathlib import Path
 import unittest
 
 from workflow import Quote, review_acceptance
 
 
 class AcceptanceTests(unittest.TestCase):
-    def setUp(self):
-        self.current = Quote(2, 125000)
-
-    def test_old_revision_with_same_price_is_held(self):
-        self.assertEqual(review_acceptance(self.current, Quote(1, 125000)), "Hold for office review")
-
-    def test_current_revision_with_changed_price_is_held(self):
-        self.assertEqual(review_acceptance(self.current, Quote(2, 110000)), "Hold for office review")
-
-    def test_matching_acceptance_can_proceed(self):
-        self.assertEqual(review_acceptance(self.current, self.current), "Ready to book")
+    def test_shared_decisions_and_repeat(self):
+        for case in json.loads(Path(__file__).with_name("quote_cases.json").read_text()):
+            with self.subTest(case=case["name"]):
+                quotes = [Quote(case[key]["revision"], case[key]["pence"])
+                          for key in ("current", "submitted")]
+                for _ in range(2):
+                    self.assertEqual(review_acceptance(*quotes), case["expected"])

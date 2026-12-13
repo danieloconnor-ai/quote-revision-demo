@@ -24,3 +24,5 @@ The example covers a decision within one quote. A production workflow also needs
 Built by Daniel at [HELIX London](https://helixlondon.co.uk/).
 
 Run the browser decision tests with `node --test policy.test.mjs`. GitHub Actions runs both suites on pushes and pull requests.
+
+The Python and JavaScript policies run the same cases from `quote_cases.json`, including a one-penny difference, a stale revision and an identical retry.

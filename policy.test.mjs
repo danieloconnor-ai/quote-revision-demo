@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {review} from './policy.mjs';
-const current={revision:2,pence:125000};
-for(const [label,quote,expected] of [
-  ['same price on old version',{revision:1,pence:125000},'Hold for office review'],
-  ['altered amount',{revision:2,pence:110000},'Hold for office review'],
-  ['matching version and price',current,'Ready to book']]){
-  test(label,()=>assert.equal(review(current,quote),expected));
+
+const cases = JSON.parse(readFileSync(new URL('./quote_cases.json', import.meta.url)));
+for (const row of cases) {
+  test(row.name, () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      assert.equal(review(row.current, row.submitted), row.expected);
+    }
+  });
 }
