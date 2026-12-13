@@ -13,6 +13,14 @@ function render() {
   const result=submitted===null?'Awaiting acceptance':review(versions[current],versions[submitted]);
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   document.querySelector('#work').innerHTML='<p class="eyebrow">'+view+' copy · Q-104</p><h2>Alder House</h2><dl><div><dt>Quote revision</dt><dd>v'+quote.revision+'</dd></div><div><dt>Agreed scope</dt><dd>'+quote.scope+'</dd></div><div><dt>Total</dt><dd>'+money(quote.pence)+'</dd></div></dl>';
+  let guidance;
+  if (!current) guidance = office ? 'Add the stairwell to issue a revised quote for £1,250.' : 'Start by switching to Office. The customer’s original quote stays open while you change the scope.';
+  else if (submitted === current) guidance = 'Ready to book. The customer accepted the revised scope and price. Reset to try again.';
+  else if (office) guidance = 'Switch to Customer to try accepting the copy they have open.';
+  else if (opened < current && submitted === opened) guidance = 'Booking on hold. Open the latest quote and accept the revised price to release the job.';
+  else if (opened < current) guidance = 'Try accepting v1. Watch the booking decision when the customer and office have different prices.';
+  else guidance = 'Check the revised scope and total, then accept v2 to release the booking.';
+  document.querySelector('#guide').textContent = guidance;
   const panel=document.querySelector('#work');
   function action(label,fn,disabled=false) {
     const b=document.createElement('button');b.textContent=label;b.className='primary';b.disabled=disabled;b.onclick=fn;panel.append(b);
