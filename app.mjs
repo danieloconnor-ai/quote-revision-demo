@@ -23,7 +23,7 @@ function render() {
   document.querySelector('#guide').textContent = guidance;
   const panel=document.querySelector('#work');
   function action(label,fn,disabled=false) {
-    const b=document.createElement('button');b.textContent=label;b.className='primary';b.disabled=disabled;b.onclick=fn;panel.append(b);
+    const b=document.createElement('button');b.textContent=label;b.className='primary';b.disabled=disabled;b.onclick=()=>{fn();const heading=panel.querySelector('h2');heading.tabIndex=-1;heading.focus();};panel.append(b);
   }
   if(office) action(current?'Revision v2 issued':'Issue v2 · add stairwell',()=>{current=1;log.push('Office issued v2 with the stairwell added.');render();},!!current);
   else {
