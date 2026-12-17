@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Hotfix</title>
-<meta property="og:title" content="Hotfix">
-<meta property="og:description" content="Fixed the total. Kept CSV compatible.">
-<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/hotfix.html">
+<html lang="en-GB"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-</head><body><a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47630893636">Open the hotfix release comparison run on GitHub Actions</a>
-<script>location.replace(document.querySelector('a').href)</script></body></html>
+<title>Which fix can accounts import? · Daniel O’Connor</title>
+<meta property="og:title" content="Which fix can accounts import?">
+<meta property="og:description" content="The quote should total 3,750 pence. The accounts system expects exactly two columns, quote_id and total_pence. A correct total is only half the test.">
+<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/hotfix.html">
+<link rel="stylesheet" href="evidence.css">
+</head><body>
+<header><div class="wrap"><small>Daniel O’Connor · CSV export compatibility</small>
+<h1>Which fix can accounts import?</h1><p>The quote should total 3,750 pence. The accounts system expects exactly two columns, quote_id and total_pence. A correct total is only half the test.</p></div></header>
+<main>
+<h2>Choose an option to see the result</h2>
+<p>Open another to compare. Results from the recorded run are summarised here. GitHub may ask you to sign in to see detailed logs.</p>
+<details><summary>Version 1.4.0 · 1,250 pence · two columns</summary><p><strong>Block.</strong> The old importer reads this file, but the total falls short by 2,500 pence.</p></details>
+<details><summary>Main branch · 3,750 pence · three columns</summary><p><strong>Block.</strong> The amount is right. Adding a currency column breaks the existing importer.</p></details>
+<details><summary>Version 1.4.1 · 3,750 pence · two columns</summary><p><strong>Pass.</strong> The importer accepts the original header and the corrected total. This is the compatible fix.</p></details>
+<a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47630893636">Inspect the original GitHub Actions run ↗</a>
+<nav aria-label="More examples"><a href="./">Try the quote desk</a><a href="rebuild.html">Next · Cached invoices →</a></nav>
+</main></body></html>

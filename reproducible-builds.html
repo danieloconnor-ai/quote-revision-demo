@@ -1,9 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Reproducible builds</title>
-<meta property="og:title" content="Reproducible builds">
-<meta property="og:description" content="Two clean runners built the same Python wheel, byte for byte.">
-<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/reproducible-builds.html">
+<html lang="en-GB"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-</head><body><a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47568672708">Open the reproducible builds run on GitHub Actions</a>
-<script>location.replace(document.querySelector('a').href)</script></body></html>
+<title>Can two machines build the same file? · Daniel O’Connor</title>
+<meta property="og:title" content="Can two machines build the same file?">
+<meta property="og:description" content="Two machines package the same Python code. Each package contains a build time. Compare the fingerprints below. The original run checks the full SHA-256 values.">
+<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/reproducible-builds.html">
+<link rel="stylesheet" href="evidence.css">
+</head><body>
+<header><div class="wrap"><small>Daniel O’Connor · Reproducible Python builds</small>
+<h1>Can two machines build the same file?</h1><p>Two machines package the same Python code. Each package contains a build time. Compare the fingerprints below. The original run checks the full SHA-256 values.</p></div></header>
+<main>
+<h2>Choose an option to see the result</h2>
+<p>Open another to compare. Results from the recorded run are summarised here. GitHub may ask you to sign in to see detailed logs.</p>
+<details><summary>Use each machine’s clock · d6fc228e vs c628d066</summary><p><strong>Mismatch.</strong> The build times differed by 27 seconds. The source matched, but the resulting package bytes differed.</p></details>
+<details><summary>Use one fixed build time · 9e112f80 vs 9e112f80</summary><p><strong>Match.</strong> Both builds recorded 1796504424. The complete fingerprints matched in this run. The short prefixes shown here are only a reading aid.</p></details>
+<a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47568672708">Inspect the original GitHub Actions run ↗</a>
+<nav aria-label="More examples"><a href="./">Try the quote desk</a><a href="release-evidence.html">Next · Release verification →</a></nav>
+</main></body></html>

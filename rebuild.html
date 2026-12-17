@@ -1,9 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Rebuild</title>
-<meta property="og:title" content="Rebuild">
-<meta property="og:description" content="Stale invoice caught.">
-<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/rebuild.html">
+<html lang="en-GB"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-</head><body><a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47626988074">Open the incremental builds run on GitHub Actions</a>
-<script>location.replace(document.querySelector('a').href)</script></body></html>
+<title>Can you trust the cached invoice? · Daniel O’Connor</title>
+<meta property="og:title" content="Can you trust the cached invoice?">
+<meta property="og:description" content="The build keeps old files to save time. A clean build starts from scratch. Compare the invoice each produces after a change to shared pricing.">
+<meta property="og:url" content="https://danieloconnor-ai.github.io/quote-revision-demo/rebuild.html">
+<link rel="stylesheet" href="evidence.css">
+</head><body>
+<header><div class="wrap"><small>Daniel O’Connor · Incremental builds</small>
+<h1>Can you trust the cached invoice?</h1><p>The build keeps old files to save time. A clean build starts from scratch. Compare the invoice each produces after a change to shared pricing.</p></div></header>
+<main>
+<h2>Choose an option to see the result</h2>
+<p>Open another to compare. Results from the recorded run are summarised here. GitHub may ask you to sign in to see detailed logs.</p>
+<details><summary>Reuse the previous invoice after prices change</summary><p><strong>Block.</strong> The cached invoice still says 300. A clean build says 330. The cache key omitted the pricing input.</p></details>
+<details><summary>Include pricing in the invoice cache key</summary><p><strong>Pass.</strong> A pricing change now triggers a rebuild. Both invoices say 330 and their file hashes match.</p></details>
+<details><summary>Reuse the invoice after a quote-only change</summary><p><strong>Pass.</strong> In the separate control run, pricing stayed the same. Both builds produced the same invoice of 300. Reuse was safe for that change.</p></details>
+<a href="https://github.com/danieloconnor-ai/quote-revision-demo/actions/runs/47626988074">Inspect the original GitHub Actions run ↗</a>
+<nav aria-label="More examples"><a href="./">Try the quote desk</a><a href="reproducible-builds.html">Next · Python packages →</a></nav>
+</main></body></html>

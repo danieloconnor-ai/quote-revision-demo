@@ -6,3 +6,8 @@
 button, select { min-height:48px; }
 button.primary { margin:4px 6px 4px 0; }
 @media(max-width:650px) { .intro { padding:12px 0; } .panel button.primary { width:100%; } .guide { padding:12px; } }
+
+.suggested{outline:2px dashed var(--teal);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid #ae580b;outline-offset:4px}
+.examples{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+.examples a{display:inline-block;padding:.8rem 1.2rem .8rem 0}
